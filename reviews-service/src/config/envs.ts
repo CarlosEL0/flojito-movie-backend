@@ -2,6 +2,10 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
+// "1", "2"... = número de proxies de confianza; otro texto = lista de IPs/subredes
+const parseTrustProxy = (value: string): number | string =>
+    /^\d+$/.test(value) ? Number(value) : value;
+
 const isProduction = process.env.NODE_ENV === 'production';
 
 // En producción el secreto del JWT es obligatorio: con un valor por defecto
@@ -13,7 +17,7 @@ if (isProduction && !process.env.JWT_SECRET) {
 export const envs = {
     NODE_ENV: process.env.NODE_ENV || 'development',
     PORT: process.env.PORT || 4002,
-    // Railway (y otros PaaS) entregan la conexión completa en DATABASE_URL.
+    // Neon, Railway y otros PaaS entregan la conexión completa en DATABASE_URL.
     // Si existe, tiene prioridad sobre las variables DB_* individuales.
     DATABASE_URL: process.env.DATABASE_URL,
     DB_SSL: process.env.DB_SSL === 'true',
@@ -26,6 +30,6 @@ export const envs = {
     JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '24h',
     FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000',
     // De quién aceptar X-Forwarded-For (para guardar la IP real en consent_logs).
-    // Por defecto: localhost y redes privadas (la red interna de Railway es IPv6 privada).
-    TRUST_PROXY: process.env.TRUST_PROXY || 'loopback, linklocal, uniquelocal'
+    // Por defecto: localhost y redes privadas.
+    TRUST_PROXY: parseTrustProxy(process.env.TRUST_PROXY || 'loopback, linklocal, uniquelocal')
 };

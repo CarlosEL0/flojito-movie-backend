@@ -2,6 +2,7 @@
 import { Request, Response } from 'express';
 import { AuthService } from './services/auth.service';
 import { LoginDTO, RegisterDTO } from './dto/auth.dto';
+import { getClientIp } from '../../utils/client-ip';
 
 export class AuthController {
     static async login(req: Request, res: Response): Promise<void> {
@@ -57,7 +58,7 @@ export class AuthController {
 
             const result = await AuthService.register(
                 { email, password, fullName, privacyNoticeId: Number(privacyNoticeId) },
-                { ipAddress: req.ip, userAgent: req.headers['user-agent'] }
+                { ipAddress: getClientIp(req), userAgent: req.headers['user-agent'] }
             );
 
             if (!result.success) {

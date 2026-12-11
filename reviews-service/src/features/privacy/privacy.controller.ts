@@ -2,6 +2,7 @@
 import { Request, Response } from 'express';
 import { PrivacyService } from './services/privacy.service';
 import { AuthenticatedRequest } from '../../middleware/auth.middleware';
+import { getClientIp } from '../../utils/client-ip';
 
 export class PrivacyController {
     // Obtener aviso activo (público)
@@ -73,7 +74,7 @@ export class PrivacyController {
 
             const consent = await PrivacyService.recordConsent(
                 { userId, noticeId, accepted: true },
-                req.ip,
+                getClientIp(req),
                 req.headers['user-agent']
             );
 

@@ -12,6 +12,8 @@ export const envs = {
     REVIEWS_SERVICE_URL: process.env.REVIEWS_SERVICE_URL || 'http://localhost:4002',
     // Orígenes permitidos por CORS, separados por coma
     FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000',
-    // En Railway hay 1 proxy (su edge) delante del gateway: TRUST_PROXY=1
+    // Clave compartida con los microservicios (obligatoria si están expuestos)
+    INTERNAL_API_KEY: process.env.INTERNAL_API_KEY || '',
+    // Desplegado hay 1 proxy (el edge de la plataforma) delante del gateway: TRUST_PROXY=1
     TRUST_PROXY: parseTrustProxy(process.env.TRUST_PROXY || 'loopback')
 };

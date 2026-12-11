@@ -14,9 +14,9 @@ dotenv.config();
 
 const app: Application = express();
 
-// Las peticiones llegan a través del API Gateway (localhost o red privada de
-// Railway): confiar en su X-Forwarded-For para registrar la IP real del
-// usuario en consent_logs.
+// En local las peticiones llegan del API Gateway en localhost: confiar en su
+// X-Forwarded-For para registrar la IP real del usuario en consent_logs.
+// Desplegado, la IP llega en X-Client-IP (ver utils/client-ip.ts).
 app.set('trust proxy', envs.TRUST_PROXY);
 
 // Middlewares Globales

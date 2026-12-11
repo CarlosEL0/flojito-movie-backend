@@ -17,6 +17,8 @@ const createAuthProxy = (endpoint: string) => {
             if (authHeader) headers['Authorization'] = authHeader;
             // IP y navegador reales del usuario (evidencia del consentimiento)
             headers['X-Forwarded-For'] = req.ip || '';
+            headers['X-Client-IP'] = req.ip || '';
+            if (envs.INTERNAL_API_KEY) headers['X-Internal-Key'] = envs.INTERNAL_API_KEY;
             if (req.headers['user-agent']) headers['User-Agent'] = req.headers['user-agent'];
             
             const response = await axios({
