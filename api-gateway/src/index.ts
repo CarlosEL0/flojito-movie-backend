@@ -3,6 +3,8 @@ import express, { Application } from 'express';
 import cors from 'cors';
 import { envs } from './config/envs';
 import { gatewayMoviesRouter } from './routes/movies.routes';
+import { gatewayAuthRouter } from './routes/auth.routes';
+import { gatewayPrivacyRouter } from './routes/privacy.routes';
 
 const app: Application = express();
 
@@ -18,6 +20,8 @@ app.use(express.json());
 
 // Montaje de rutas del Gateway
 app.use('/api/movies', gatewayMoviesRouter);
+app.use('/api/auth', gatewayAuthRouter);
+app.use('/api/privacy', gatewayPrivacyRouter);
 
 // Manejo de rutas no encontradas (404)
 app.use((req, res) => {
