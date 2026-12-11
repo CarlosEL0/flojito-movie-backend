@@ -1,0 +1,48 @@
+// Archivo: src/index.ts
+import express, { Application } from 'express';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import dotenv from 'dotenv';
+import { envs } from './config/envs';
+import { authRouter } from './features/auth/auth.routes';
+
+// Cargar variables de entorno ANTES de usar cualquier otra cosa
+dotenv.config();
+
+const app: Application = express();
+
+// Las peticiones llegan a través del API Gateway local: confiar en su
+// X-Forwarded-For para registrar la IP real del usuario en consent_logs.
+app.set('trust proxy', 'loopback');
+
+// Middlewares Globales
+app.use(express.json());
+app.use(cookieParser());
+app.use(cors({
+    origin: envs.FRONTEND_URL,
+    credentials: true // Importante para cookies
+}));
+
+// Rutas de salud
+app.get('/health', (req, res) => {
+    res.json({ success: true, message: 'Reviews Service OK', timestamp: new Date().toISOString() });
+});
+
+// Montaje de Rutas
+app.use('/api/auth', authRouter);
+
+// Manejo de rutas no encontradas (404)
+app.use((req, res) => {
+    res.status(404).json({ success: false, message: 'Ruta no encontrada en Reviews Service' });
+});
+
+// Manejo global de errores
+app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    console.error('[Reviews Service] Error no manejado:', err);
+    res.status(500).json({ success: false, message: 'Error interno del servidor' });
+});
+
+// Levantar el servidor
+app.listen(envs.PORT, () => {
+    console.log(`📝 Reviews Service corriendo en http://localhost:${envs.PORT}`);
+});
