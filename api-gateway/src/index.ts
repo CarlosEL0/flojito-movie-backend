@@ -8,15 +8,23 @@ import { gatewayPrivacyRouter } from './routes/privacy.routes';
 
 const app: Application = express();
 
+// Para obtener la IP real del usuario detrás del proxy de la plataforma
+app.set('trust proxy', envs.TRUST_PROXY);
+
 // Configuración estricta de CORS (Buena Práctica de Seguridad)
 // Solo permitiremos peticiones que vengan de tu Frontend en Next.js
 app.use(cors({
-    origin: envs.FRONTEND_URL,
+    origin: envs.FRONTEND_URL.split(',').map(o => o.trim()),
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true
 }));
 
 app.use(express.json());
+
+// Health check (lo usa Railway para saber si el servicio está listo)
+app.get('/health', (req, res) => {
+    res.json({ success: true, service: 'api-gateway', timestamp: new Date().toISOString() });
+});
 
 // Montaje de rutas del Gateway
 app.use('/api/movies', gatewayMoviesRouter);

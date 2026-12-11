@@ -16,6 +16,11 @@ const PORT = process.env.PORT || 4001;
 app.use(express.json()); // Para parsear el body a JSON
 app.use(cors()); // Seguridad CORS requerida por la rúbrica
 
+// Health check (lo usa Railway para saber si el servicio está listo)
+app.get('/health', (req, res) => {
+    res.json({ success: true, service: 'movies-service', timestamp: new Date().toISOString() });
+});
+
 // Montaje de Rutas
 // Todas las rutas de películas tendrán el prefijo /api/movies
 app.use('/api/movies', moviesRouter);
