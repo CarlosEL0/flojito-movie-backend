@@ -1,11 +1,13 @@
 // Archivo: src/index.ts
+// IMPORTANTE: dotenv DEBE cargarse ANTES de cualquier otro import
+// porque los imports de ES modules se ejecutan antes que el código
+import dotenv from 'dotenv';
+dotenv.config();
+
+// Ahora sí, el resto de imports
 import express, { Application } from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import { moviesRouter } from './features/movies/movies.routes';
-
-// Cargar variables de entorno ANTES de usar cualquier otra cosa
-dotenv.config();
 
 const app: Application = express();
 const PORT = process.env.PORT || 4001;
