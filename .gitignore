@@ -6,3 +6,7 @@ build/
 # Scripts locales de depuración (contienen credenciales de desarrollo)
 test-server.js
 fix-password.js
+
+# Vercel CLI
+.vercel
+.env.local
