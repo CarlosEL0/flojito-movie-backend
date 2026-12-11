@@ -7,6 +7,7 @@ import dotenv from 'dotenv';
 import { envs } from './config/envs';
 import { authRouter } from './features/auth/auth.routes';
 import { privacyRouter } from './features/privacy/privacy.routes';
+import { requireInternalKey } from './middleware/internal-key.middleware';
 
 // Cargar variables de entorno ANTES de usar cualquier otra cosa
 dotenv.config();
@@ -30,6 +31,9 @@ app.use(cors({
 app.get('/health', (req, res) => {
     res.json({ success: true, message: 'Reviews Service OK', timestamp: new Date().toISOString() });
 });
+
+// Solo el API Gateway puede llamar a /api/*
+app.use('/api', requireInternalKey);
 
 // Montaje de Rutas
 app.use('/api/auth', authRouter);

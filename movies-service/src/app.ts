@@ -9,6 +9,7 @@ dotenv.config();
 import express, { Application } from 'express';
 import cors from 'cors';
 import { moviesRouter } from './features/movies/movies.routes';
+import { requireInternalKey } from './middleware/internal-key.middleware';
 
 const app: Application = express();
 
@@ -20,6 +21,9 @@ app.use(cors()); // Seguridad CORS requerida por la rúbrica
 app.get('/health', (req, res) => {
     res.json({ success: true, service: 'movies-service', timestamp: new Date().toISOString() });
 });
+
+// Solo el API Gateway puede llamar a /api/*
+app.use('/api', requireInternalKey);
 
 // Montaje de Rutas
 // Todas las rutas de películas tendrán el prefijo /api/movies
