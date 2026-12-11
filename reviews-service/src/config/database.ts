@@ -3,14 +3,19 @@ import { Pool, PoolConfig } from 'pg';
 import { envs } from './envs';
 
 const poolConfig: PoolConfig = {
-    host: envs.DB_HOST,
-    port: envs.DB_PORT,
-    user: envs.DB_USER,
-    password: envs.DB_PASSWORD,
-    database: envs.DB_NAME,
+    ...(envs.DATABASE_URL
+        ? { connectionString: envs.DATABASE_URL }
+        : {
+            host: envs.DB_HOST,
+            port: envs.DB_PORT,
+            user: envs.DB_USER,
+            password: envs.DB_PASSWORD,
+            database: envs.DB_NAME,
+        }),
+    ...(envs.DB_SSL && { ssl: { rejectUnauthorized: false } }),
     max: 20,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 2000,
+    connectionTimeoutMillis: 5000,
 };
 
 export const pool = new Pool(poolConfig);
