@@ -18,6 +18,11 @@ app.use(cors({
 
 app.use(express.json());
 
+// Health check (lo usa Railway para saber si el servicio está listo)
+app.get('/health', (req, res) => {
+    res.json({ success: true, service: 'api-gateway', timestamp: new Date().toISOString() });
+});
+
 // Montaje de rutas del Gateway
 app.use('/api/movies', gatewayMoviesRouter);
 app.use('/api/auth', gatewayAuthRouter);
