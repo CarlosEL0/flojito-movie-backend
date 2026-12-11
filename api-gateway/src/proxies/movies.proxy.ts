@@ -24,7 +24,8 @@ const createMoviesProxy = (endpoint: string) => {
                 headers: {
                     'Content-Type': 'application/json',
                     ...(req.headers.cookie && { Cookie: req.headers.cookie }),
-                    ...(req.headers.authorization && { Authorization: req.headers.authorization })
+                    ...(req.headers.authorization && { Authorization: req.headers.authorization }),
+                    ...(envs.INTERNAL_API_KEY && { 'X-Internal-Key': envs.INTERNAL_API_KEY })
                 },
                 withCredentials: true,
                 validateStatus: () => true
