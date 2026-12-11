@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 import { envs } from './config/envs';
 import { authRouter } from './features/auth/auth.routes';
+import { privacyRouter } from './features/privacy/privacy.routes';
 
 // Cargar variables de entorno ANTES de usar cualquier otra cosa
 dotenv.config();
@@ -30,6 +31,7 @@ app.get('/health', (req, res) => {
 
 // Montaje de Rutas
 app.use('/api/auth', authRouter);
+app.use('/api/privacy', privacyRouter);
 
 // Manejo de rutas no encontradas (404)
 app.use((req, res) => {
